@@ -17,6 +17,8 @@ export const InputEvents = {
   mouseout: 'mouseout',
   keydown: 'keydown',
   keyup: 'keyup',
+  gamepadbuttondown: 'gamepadbuttondown',
+  gamepadbuttonup: 'gamepadbuttonup',
   touchstart: 'touchstart',
   touchend: 'touchend',
 };

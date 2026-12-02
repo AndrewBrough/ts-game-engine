@@ -1,5 +1,6 @@
 import { getCanvas, getContext } from '../canvas/canvas';
 import { getState, updateFPS } from '../gameState/gameState';
+import { pollGamepads } from '../input/gamepad';
 import { updateDeltaTime } from '../input/keyboard';
 
 export const createLoop = () => {
@@ -22,6 +23,9 @@ export const createLoop = () => {
 
     // Update the keyboard system with current deltaTime
     updateDeltaTime(deltaTime);
+
+    // Gamepads have no button events, so poll them each frame
+    pollGamepads();
 
     // Initialize FPS tracking on first frame
     if (fpsStartTime === 0) {

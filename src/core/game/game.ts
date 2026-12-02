@@ -1,6 +1,7 @@
 import { createCanvas, destroyCanvas } from '../canvas/canvas';
 import { cleanupEventListeners } from '../events/events';
 import { clearAllViews } from '../gameState/gameState';
+import { bindGamepad } from '../input/gamepad';
 import { bindKeyboard } from '../input/keyboard';
 import { bindMouse } from '../input/mouse';
 import { createLoop } from '../loop/loop';
@@ -13,6 +14,7 @@ export const createGame = () => {
   const canvas = createCanvas('app');
   const mouse = bindMouse();
   const keyboard = bindKeyboard();
+  const gamepad = bindGamepad();
   const loop = createLoop();
 
   gameLoop = loop;
@@ -21,6 +23,7 @@ export const createGame = () => {
     canvas,
     mouse,
     keyboard,
+    gamepad,
     loop,
   };
 };
