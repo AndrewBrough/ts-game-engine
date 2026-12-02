@@ -1,4 +1,5 @@
 import { getState } from '../gameState/gameState';
+import { Time } from '../time/time';
 import { Screen } from '../units';
 import { addAnimations } from '../view/components';
 import { createView } from '../view/view';
@@ -30,7 +31,7 @@ export const createFpsView = () => {
   view.events.addEvent('animate', e => {
     const fps = getState().fps;
     view.updateText({
-      text: `${fps}`,
+      text: `${fps} @ ${Time.deltaTime}`,
     });
   });
 

@@ -13,7 +13,7 @@ export const createLoop = () => {
   let lastFrameTime = lastUpdateTime;
   let frameCount = 0;
   let fpsStartTime = lastUpdateTime;
-  const targetFPS = 30;
+  const targetFPS = -1; // -1 means no throttling, run as fast as possible
   const targetFrameTime = 1000 / targetFPS;
   let shutdown = false;
 
