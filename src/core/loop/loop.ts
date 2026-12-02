@@ -1,14 +1,20 @@
 import { getCanvas, getContext } from '../canvas/canvas';
 import { getState, updateFPS } from '../gameState/gameState';
 import { pollGamepads } from '../input/gamepad';
-import { updateDeltaTime } from '../input/keyboard';
+import { tickTime } from '../time/time';
+
+// Same cap as Time uses, so a backgrounded tab doesn't produce one huge render step
+const MAX_FRAME_DELTA = 100;
 
 export const createLoop = () => {
-  let lastFrameTime = 0;
+  // Updates run every animation frame; collisions/render/animate are throttled
+  // to targetFPS. Each tracks its own last-run time so their deltas don't overlap.
+  let lastUpdateTime = performance.now();
+  let lastFrameTime = lastUpdateTime;
   let frameCount = 0;
-  let fpsStartTime = 0;
-  const targetFPS = -1;
-  const targetFrameTime = 1000 / targetFPS; // 16.67ms for 60 FPS
+  let fpsStartTime = lastUpdateTime;
+  const targetFPS = 30;
+  const targetFrameTime = 1000 / targetFPS;
   let shutdown = false;
 
   const stop = () => {
@@ -17,20 +23,20 @@ export const createLoop = () => {
 
   const loop = () => {
     const { isLogicPaused, timeScale } = getState();
-
     const currentTime = performance.now();
-    const deltaTime = currentTime - lastFrameTime;
 
-    // Update the keyboard system with current deltaTime
-    updateDeltaTime(deltaTime);
+    // Time since the previous update (not the previous render)
+    const updateDelta = tickTime(
+      currentTime - lastUpdateTime,
+      isLogicPaused ? 0 : timeScale
+    );
+    lastUpdateTime = currentTime;
 
     // Gamepads have no button events, so poll them each frame
     pollGamepads();
 
-    // Initialize FPS tracking on first frame
-    if (fpsStartTime === 0) {
-      fpsStartTime = currentTime;
-    }
+    const frameDelta = Math.min(currentTime - lastFrameTime, MAX_FRAME_DELTA);
+    const isRenderFrame = frameDelta >= targetFrameTime;
 
     /**
      * Dispatch logic updates as fast as possible, regardless of frame rate or slow time.
@@ -39,18 +45,17 @@ export const createLoop = () => {
      */
     if (!isLogicPaused && timeScale > 0) {
       window.dispatchEvent(
-        new CustomEvent('update', { detail: { deltaTime } })
+        new CustomEvent('update', { detail: { deltaTime: updateDelta } })
       );
-      if (deltaTime >= targetFrameTime) {
+      if (isRenderFrame) {
         window.dispatchEvent(
-          new CustomEvent('collisions', { detail: { deltaTime } })
+          new CustomEvent('collisions', { detail: { deltaTime: frameDelta } })
         );
       }
     }
 
     // Only execute animations if enough time has passed
-    if (deltaTime >= targetFrameTime) {
-      // Update last frame time
+    if (isRenderFrame) {
       lastFrameTime = currentTime;
       frameCount++;
 
@@ -65,12 +70,11 @@ export const createLoop = () => {
 
       if (timeScale > 0) {
         getContext().clearRect(0, 0, getCanvas().width, getCanvas().height);
-        // console.log(frameCount);
         window.dispatchEvent(
-          new CustomEvent('render', { detail: { deltaTime } })
+          new CustomEvent('render', { detail: { deltaTime: frameDelta } })
         );
         window.dispatchEvent(
-          new CustomEvent('animate', { detail: { deltaTime } })
+          new CustomEvent('animate', { detail: { deltaTime: frameDelta } })
         );
       }
     }

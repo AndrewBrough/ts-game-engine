@@ -3,12 +3,6 @@ import { getAllViews } from '../gameState/gameState';
 import type { ViewInstance } from '../view/view';
 
 const heldKeys = new Set<string>();
-let currentDeltaTime = 16; // Default to 16ms (60fps)
-
-// Function to update deltaTime from the game loop
-export const updateDeltaTime = (deltaTime: number) => {
-  currentDeltaTime = deltaTime;
-};
 
 // Helper function to get interactive views with specific handlers
 const getViewsWithHandler = (handlerName: EventName) => {
@@ -29,10 +23,8 @@ const handleKeyDown = (e: KeyboardEvent) => {
   for (const view of viewsWithKeyDown) {
     if ('handlers' in view) {
       if (view.handlers.has('keydown')) {
-        // Create a CustomEvent with deltaTime from the game loop
         const customEvent = new CustomEvent('keydown', {
           detail: {
-            deltaTime: currentDeltaTime, // Use the current deltaTime from the game loop
             key: e.key,
             code: e.code,
             ctrlKey: e.ctrlKey,
@@ -57,10 +49,8 @@ const handleKeyUp = (e: KeyboardEvent) => {
   for (const view of viewsWithKeyUp) {
     if ('handlers' in view) {
       if (view.handlers.has('keyup')) {
-        // Create a CustomEvent with deltaTime from the game loop
         const customEvent = new CustomEvent('keyup', {
           detail: {
-            deltaTime: currentDeltaTime, // Use the current deltaTime from the game loop
             key: e.key,
             code: e.code,
             ctrlKey: e.ctrlKey,

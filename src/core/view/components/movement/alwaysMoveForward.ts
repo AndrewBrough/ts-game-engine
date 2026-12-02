@@ -1,4 +1,3 @@
-import type { EntityViewInstance } from '../../entity/entityView';
 import type { ViewInstance } from '../../view';
 import type { PhysicsComponent } from '../addPhysics';
 
@@ -13,7 +12,7 @@ export const addForwardMovement = (view: ViewInstance) => {
     x: Math.random() * view.model.speed * 100,
     y: Math.random() * view.model.speed * 100,
   };
-  physics?.applyForce(randomDirection);
+  physics?.applyForce(randomDirection * Time.deltaTime);
 
   view.events.addEvent('update', e => {
     const deltaTime = e.detail.deltaTime;
