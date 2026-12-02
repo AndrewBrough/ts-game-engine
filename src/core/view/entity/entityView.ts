@@ -13,8 +13,8 @@ export type EntityViewInstance = ViewInstance & {
 
 export const defaultEntityProps: DeepPartial<View> = {
   model: {
-    speed: 50,
-    maxSpeed: 50,
+    speed: 20,
+    maxSpeed: 20,
     maxHealth: 100,
     health: 100,
     collisionDamage: 10,
