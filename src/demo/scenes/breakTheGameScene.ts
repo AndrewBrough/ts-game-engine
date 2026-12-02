@@ -24,10 +24,6 @@ export const breakTheGameScene = (): SceneInstance => {
   const grid = gridView();
 
   const player = createPlayerView({
-    physics: {
-      dampening: 0.7,
-      bounce: 0.5,
-    },
     geometry: {
       x: Screen.w / 2 - (defaultEntityProps.geometry?.width ?? 0) / 2,
       y: Screen.h / 2 - (defaultEntityProps.geometry?.height ?? 0) / 2,

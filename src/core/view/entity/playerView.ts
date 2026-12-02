@@ -11,6 +11,14 @@ import { createEntityView } from './entityView';
 const playerDefaults: DeepPartial<View> = {
   id: `player-${crypto.randomUUID()}`,
   layer: 'PLAYER',
+  model: {
+    speed: 40,
+    maxSpeed: 40,
+  },
+  // physics: {
+  //   dampening: 0.7,
+  //   bounce: 0.5,
+  // },
   geometry: {
     style: {
       fill: {

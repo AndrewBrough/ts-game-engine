@@ -13,9 +13,11 @@ import { pongScene } from './scenes/pongScene';
 export const demoGame = () => {
   getSceneManager().addScene('DEMO', demoScene); // example method of referencing a scene
   const shortcuts = keyboardShortcuts();
+  const sceneManager = getSceneManager();
 
   shortcuts.addShortcut('1', () => {
     createGame(); // cleans up previous games, sets up new game
+    sceneManager.unloadAllScenes();
     getSceneManager().loadScene('DEMO');
   });
   shortcuts.addShortcut('2', () => loadScene(breakTheGameScene));
@@ -26,6 +28,7 @@ export const demoGame = () => {
   });
 
   const loadScene = (scene: () => SceneInstance) => {
+    sceneManager.unloadAllScenes();
     createGame();
     getSceneManager().loadSceneByFunction(scene); // alternate way to load a scene without adding it first
   };
