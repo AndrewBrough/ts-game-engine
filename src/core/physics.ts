@@ -1,3 +1,4 @@
+import { Time } from './time/time';
 import type { Position, View } from './view/types';
 
 export type PhysicsInstance = ReturnType<typeof createPhysics>;
@@ -24,7 +25,6 @@ export const createPhysics = (view: View) => {
   };
 
   const update = (e: CustomEvent) => {
-    const deltaTime = e.detail.deltaTime;
     // Apply dampening (air resistance)
     currentForce.x *= dampening;
     currentForce.y *= dampening;
@@ -34,9 +34,9 @@ export const createPhysics = (view: View) => {
     if (Math.abs(currentForce.y) < 0.01) currentForce.y = 0;
 
     // Cap max force that can be applied
-    if (Math.abs(currentForce.x) > view.model.maxSpeed * deltaTime)
-      currentForce.x *= dampening * 0.1;
-    if (Math.abs(currentForce.y) > view.model.maxSpeed * deltaTime)
+    if (Math.abs(currentForce.x) > view.model.maxSpeed * Time.deltaTime)
+      currentForce.x *= dampening * 0.1; // massively reduce the force if it exceeds max speed
+    if (Math.abs(currentForce.y) > view.model.maxSpeed * Time.deltaTime)
       currentForce.y *= dampening * 0.1;
 
     // TODO investigate if this is a fun mechanic, wobbly movement when high speed

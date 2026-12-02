@@ -1,3 +1,4 @@
+import { Time } from '../../../core/time/time';
 import type { ViewInstance } from '../../../core/view/view';
 
 const TIME_TO_FLASH = 800;
@@ -15,7 +16,7 @@ export const addPaddleFlash = (playerView: ViewInstance) => {
   };
 
   const modulateOpacity = (e: CustomEvent) => {
-    elapsedTime += e.detail.deltaTime;
+    elapsedTime += Time.deltaTime;
 
     // magic number for opacity
     // makes animation end when opacity 1 almost back to original

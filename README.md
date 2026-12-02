@@ -55,7 +55,7 @@ index.html (#app) → src/main.ts → demoGame()
 
 ### The game loop
 
-[src/core/loop/loop.ts](src/core/loop/loop.ts) runs on `requestAnimationFrame`. Each frame it dispatches `CustomEvent`s on `window`, each with `detail.deltaTime` (ms since the last frame):
+[src/core/loop/loop.ts](src/core/loop/loop.ts) runs on `requestAnimationFrame`. Each frame it dispatches `CustomEvent`s on `window`:
 
 | Event        | When                                                           | Purpose                                       |
 | ------------ | -------------------------------------------------------------- | --------------------------------------------- |
@@ -131,7 +131,7 @@ Components that depend on `physics` or `collisions` must be added after those co
 
 - **Layers** ([src/core/gameState/collisionLayers.ts](src/core/gameState/collisionLayers.ts)): `BACKGROUND`, `DEFAULT`, `PLAYER`, `ENEMY`, `UI`. `COLLISION_MATRIX` lists which layers each layer collides with; change it with `setCollisionLayers({...})`. Layers with no entries (by default `BACKGROUND` and `UI`) are skipped completely.
 - **Manager** ([src/core/gameState/collisionManager.ts](src/core/gameState/collisionManager.ts)): each scene creates one. On every `collisions` event it tests each collidable view against the views on the layers it collides with, using axis-aligned bounding boxes ([src/core/view/collision.ts](src/core/view/collision.ts)). The collision normal comes from the side with the smallest overlap.
-- **Enter-only:** a collision is recorded when two views first overlap, and `${view1.id}-collide` fires once, carrying a `Collision` (`view1`, `view2`, `contactPoint`, `normal`, `deltaTime`). The record is removed once they stop overlapping. There is no "stay" or "exit" event yet.
+- **Enter-only:** a collision is recorded when two views first overlap, and `${view1.id}-collide` fires once, carrying a `Collision` (`view1`, `view2`, `contactPoint`, `normal`). The record is removed once they stop overlapping. There is no "stay" or "exit" event yet.
 
 ### Input
 

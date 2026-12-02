@@ -1,12 +1,10 @@
 import type { DeepPartial } from '../../types';
 import { Screen } from '../../units';
 import { deepMerge } from '../../utils/deepMerge';
+import { addAnimations, addCollisions } from '../components';
+import { addPhysics } from '../components/addPhysics';
 import type { View } from '../types';
 import { createView, type ViewInstance } from '../view';
-import { addPhysics } from '../components/addPhysics';
-import { addAnimations, addCollisions } from '../components';
-import { addWallBounce, addCollisionBounce } from '../components/movement';
-import { addCollisionDamage } from '../components/events/addCollisionDamage';
 
 export type EntityViewInstance = ViewInstance & {
   physics: ReturnType<typeof addPhysics>;
@@ -15,7 +13,8 @@ export type EntityViewInstance = ViewInstance & {
 
 export const defaultEntityProps: DeepPartial<View> = {
   model: {
-    speed: 5,
+    speed: 10,
+    maxSpeed: 10,
     maxHealth: 100,
     health: 100,
     collisionDamage: 10,

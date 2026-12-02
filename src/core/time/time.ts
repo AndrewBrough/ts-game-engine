@@ -26,7 +26,7 @@ export const Time: Readonly<typeof state> = state;
 /** Called by the game loop once per update. Returns the clamped delta in ms. */
 export const tickTime = (deltaMs: number, timeScale: number) => {
   const clampedMs = Math.min(Math.max(deltaMs, 0), MAX_DELTA_MS);
-  state.unscaledDeltaTime = clampedMs / 1000;
+  state.unscaledDeltaTime = clampedMs;
   state.deltaTime = state.unscaledDeltaTime * timeScale;
   state.unscaledTime += state.unscaledDeltaTime;
   state.time += state.deltaTime;

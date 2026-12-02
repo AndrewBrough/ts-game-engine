@@ -1,11 +1,11 @@
+import type { DeepPartial } from '../../types';
+import { deepMerge } from '../../utils/deepMerge';
 import {
   addPlayerInput,
   type ControlProps,
 } from '../components/input/addPlayerInput';
-import { createEntityView } from './entityView';
-import type { DeepPartial } from '../../types';
 import type { View } from '../types';
-import { deepMerge } from '../../utils/deepMerge';
+import { createEntityView } from './entityView';
 
 // Create player-specific defaults
 const playerDefaults: DeepPartial<View> = {

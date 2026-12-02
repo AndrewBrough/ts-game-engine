@@ -2,14 +2,13 @@ import { createEvents } from '../events/events';
 import {
   getCollideEventId,
   getCollision,
-  getCollisionEventId,
   getMinOverlap,
-  getOverlap,
+  getOverlap
 } from '../view/collision';
-import type { Position, View } from '../view/types';
-import { getAllCollidableViews, getCollisionLayerViews } from './gameState';
-import { COLLISION_MATRIX } from './collisionLayers';
+import type { Position } from '../view/types';
 import type { ViewInstance } from '../view/view';
+import { COLLISION_MATRIX } from './collisionLayers';
+import { getAllCollidableViews, getCollisionLayerViews } from './gameState';
 
 export type Collision = {
   id: string;
@@ -17,11 +16,9 @@ export type Collision = {
   view2: ViewInstance;
   contactPoint: Position;
   normal: Position; // Normalized collision direction
-  deltaTime: number;
 };
 
 export type CollisionEvent = CustomEvent<{ collision: Collision }>;
-export type DeltaTimeEvent = CustomEvent<{ deltaTime: number }>;
 
 export type CollisionManager = ReturnType<typeof collisionManager>;
 
@@ -29,15 +26,15 @@ export const collisionManager = () => {
   const events = createEvents();
   const collisions: Collision[] = [];
 
-  events.addEvent('collisions', (e: DeltaTimeEvent) => {
+  events.addEvent('collisions', () => {
     // Get all views across all layers
     const allViews = getAllCollidableViews();
     for (const view of allViews) {
-      checkCollisions(view, e.detail.deltaTime);
+      checkCollisions(view);
     }
   });
 
-  const checkCollisions = (view: ViewInstance, deltaTime: number) => {
+  const checkCollisions = (view: ViewInstance) => {
     if (view.geometry) {
       // Only check for collisions for views on layers that are in the collision matrix
       const viewsOnMatrixLayers = getCollisionLayerViews(view.layer);
@@ -49,7 +46,6 @@ export const collisionManager = () => {
             view,
             v,
             normal,
-            deltaTime,
             boundsOverlap
           );
           const hasCol = hasCollision(collision.id);

@@ -12,7 +12,6 @@ import type { View } from '../../core/view/types';
 
 const baseProps: DeepPartial<View> = {
   model: {
-    speed: 5,
     collisionDamage: 10,
   },
 };

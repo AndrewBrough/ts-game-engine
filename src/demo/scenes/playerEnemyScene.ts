@@ -18,8 +18,7 @@ export const demoScene = () => {
   // createWorldBoundsView();
   const player = createPlayerView({
     model: {
-      speed: 50,
-      maxSpeed: 100,
+      speed: 20,
     },
     physics: {
       dampening: 0.7,

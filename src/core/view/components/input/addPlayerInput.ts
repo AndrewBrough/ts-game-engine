@@ -1,9 +1,9 @@
-import type { EntityModel, Position } from '../../types';
 import { isKeyHeld } from '../../../input/keyboard';
-import type { EntityViewInstance } from '../../entity/entityView';
+import { Time } from '../../../time/time';
 import type { DeepRequired } from '../../../types';
-import type { PhysicsComponent } from '../addPhysics';
+import type { Position } from '../../types';
 import type { ViewInstance } from '../../view';
+import type { PhysicsComponent } from '../addPhysics';
 
 export type ControlProps = {
   up?: string;
@@ -22,8 +22,6 @@ export const addPlayerInput = (
   }
 ) => {
   view.events.addEvent('update', e => {
-    const deltaTime = e.detail?.deltaTime || 16; // Default to 16ms (60fps)
-
     const movement: Position = {
       x: 0,
       y: 0,
@@ -44,14 +42,14 @@ export const addPlayerInput = (
       movement.y = speed;
     }
 
-    move(movement, deltaTime);
+    move(movement);
   });
 
-  const move = (vector: Position, deltaTime: number) => {
+  const move = (vector: Position) => {
     const physics = view.getComponent<PhysicsComponent>('physics');
     physics?.applyForce({
-      x: vector.x * deltaTime,
-      y: vector.y * deltaTime,
+      x: vector.x * Time.deltaTime,
+      y: vector.y * Time.deltaTime,
     });
   };
 

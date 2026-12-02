@@ -1,11 +1,10 @@
 import { Screen } from '../../../units';
 import type { ViewInstance } from '../../view';
-import type { addPhysics, PhysicsComponent } from '../addPhysics';
+import type { PhysicsComponent } from '../addPhysics';
 import { getBounceForce } from './getBounceForce';
 
 export const addWallBounce = (view: ViewInstance) => {
   view.events.addEvent('update', e => {
-    const deltaTime = e.detail.deltaTime;
     // Read each update so bounds follow window resizes
     const yMax = Screen.h - view.geometry.height;
     const xMax = Screen.w - view.geometry.width;
@@ -26,7 +25,7 @@ export const addWallBounce = (view: ViewInstance) => {
     }
 
     if (bounceVector.x !== 0 || bounceVector.y !== 0) {
-      const bounceForce = getBounceForce(view, deltaTime, 1);
+      const bounceForce = getBounceForce(view, 1);
       bounceForce.x *= bounceVector.x * 10;
       bounceForce.y *= bounceVector.y * 10;
 

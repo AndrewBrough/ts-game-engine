@@ -22,7 +22,7 @@ export const addCollisionBounce = (
     const collision = e.detail.collision;
     if (viewIds.length > 0 && !viewIds.includes(collision.view2.id)) return;
 
-    const bounceForce = getBounceForce(view, collision.deltaTime);
+    const bounceForce = getBounceForce(view);
     bounceForce.x = Math.abs(bounceForce.x) * forceMultiplier.x;
     bounceForce.y = Math.abs(bounceForce.y) * forceMultiplier.y;
 

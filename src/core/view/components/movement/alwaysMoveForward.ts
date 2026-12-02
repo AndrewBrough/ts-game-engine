@@ -10,13 +10,12 @@ export const addForwardMovement = (view: ViewInstance) => {
 
   // kick off in a random direction
   const randomForce = {
-    x: Math.random() * view.model.speed * 100 * Time.deltaTime,
-    y: Math.random() * view.model.speed * 100 * Time.deltaTime,
+    x: Math.random() * view.model.speed * Time.deltaTime,
+    y: Math.random() * view.model.speed * Time.deltaTime,
   };
   physics?.applyForce(randomForce);
 
   view.events.addEvent('update', e => {
-    const deltaTime = e.detail.deltaTime;
     const currentForce = physics.getCurrentForce();
     const direction = {
       x: currentForce.x / Math.sqrt(currentForce.x * currentForce.x),
@@ -24,8 +23,8 @@ export const addForwardMovement = (view: ViewInstance) => {
     };
 
     const forceToAdd = {
-      x: direction.x * view.model.speed * deltaTime,
-      y: direction.y * view.model.speed * deltaTime,
+      x: direction.x * view.model.speed,
+      y: direction.y * view.model.speed,
     };
 
     physics.applyForce({

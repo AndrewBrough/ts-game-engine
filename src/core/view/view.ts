@@ -1,13 +1,12 @@
 import { CTX, getContext } from '../canvas/canvas';
 import { defaultViewConfig } from '../config';
-import { deepMerge } from '../utils/deepMerge';
-import type { DeepPartial } from '../types';
-import type { View, Position, StyleProps } from './types';
 import { createEvents, type EventName } from '../events/events';
+import type { DeepPartial } from '../types';
 import { Screen } from '../units';
-import { loadImage, type ImageLoader } from './loadImage';
+import { deepMerge } from '../utils/deepMerge';
 import { addComponents } from './components/addComponents';
-import type { DeltaTimeEvent } from '../gameState/collisionManager';
+import { loadImage, type ImageLoader } from './loadImage';
+import type { Position, StyleProps, View } from './types';
 
 export type ViewInstance = ReturnType<typeof createView> & {
   handlers: Map<EventName, (e: CustomEvent) => void>;
@@ -238,12 +237,11 @@ export const createView = (props: DeepPartial<View> = {}) => {
     drawText();
   };
 
-  const render = (e: DeltaTimeEvent) => {
-    // draw('debug');
+  const render = () => {
     draw();
   };
 
-  const update = (e?: DeltaTimeEvent) => {};
+  const update = () => {};
 
   const destroy = () => {
     events.cleanup();

@@ -144,7 +144,6 @@ export const getCollision = (
   view: ViewInstance,
   v: ViewInstance,
   normal: Position,
-  deltaTime: number,
   boundsOverlap: Bounds | null
 ) => {
   const collision = {
@@ -156,7 +155,6 @@ export const getCollision = (
       y: boundsOverlap?.top ?? 0,
     },
     normal,
-    deltaTime,
   };
 
   return collision;

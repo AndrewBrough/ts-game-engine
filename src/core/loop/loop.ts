@@ -45,11 +45,11 @@ export const createLoop = () => {
      */
     if (!isLogicPaused && timeScale > 0) {
       window.dispatchEvent(
-        new CustomEvent('update', { detail: { deltaTime: updateDelta } })
+        new CustomEvent('update')
       );
       if (isRenderFrame) {
         window.dispatchEvent(
-          new CustomEvent('collisions', { detail: { deltaTime: frameDelta } })
+          new CustomEvent('collisions')
         );
       }
     }
@@ -71,10 +71,10 @@ export const createLoop = () => {
       if (timeScale > 0) {
         getContext().clearRect(0, 0, getCanvas().width, getCanvas().height);
         window.dispatchEvent(
-          new CustomEvent('render', { detail: { deltaTime: frameDelta } })
+          new CustomEvent('render')
         );
         window.dispatchEvent(
-          new CustomEvent('animate', { detail: { deltaTime: frameDelta } })
+          new CustomEvent('animate')
         );
       }
     }
