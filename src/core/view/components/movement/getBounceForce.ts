@@ -1,4 +1,3 @@
-import { Time } from '../../../time/time';
 import type { ViewInstance } from '../../view';
 import type { PhysicsComponent } from '../addPhysics';
 
@@ -9,8 +8,8 @@ export const getBounceForce = (
   const physics = view.getComponent<PhysicsComponent>('physics');
   const currentForce = physics?.getCurrentForce() || { x: 0, y: 0 };
   const bounceForce = {
-    x: currentForce.x * Math.max(view.physics.bounce, minBounce) * Time.deltaTime,
-    y: currentForce.y * Math.max(view.physics.bounce, minBounce) * Time.deltaTime,
+    x: currentForce.x * Math.max(view.physics.bounce, minBounce),
+    y: currentForce.y * Math.max(view.physics.bounce, minBounce),
   };
 
   return bounceForce;

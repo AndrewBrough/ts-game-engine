@@ -24,10 +24,6 @@ export const breakTheGameScene = (): SceneInstance => {
   const grid = gridView();
 
   const player = createPlayerView({
-    model: {
-      speed: 80,
-      maxSpeed: 100,
-    },
     physics: {
       dampening: 0.7,
       bounce: 0.5,

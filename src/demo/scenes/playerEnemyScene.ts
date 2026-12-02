@@ -17,12 +17,6 @@ export const demoScene = () => {
 
   // createWorldBoundsView();
   const player = createPlayerView({
-    model: {
-      speed: 20,
-    },
-    physics: {
-      dampening: 0.7,
-    },
     geometry: {
       shape: 'circle',
       width: Math.min(Screen.percent(7.5).w, 50),

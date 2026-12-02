@@ -96,8 +96,6 @@ export const pongScene = () => {
       scoreBoard.updateText({
         text: `${player1.model.score} - ${player2.model.score}`,
       });
-
-      ball.model.speed = Math.max(Math.min(ball.model.health, 10), 5);
     }
   );
 
