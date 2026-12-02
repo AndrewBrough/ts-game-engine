@@ -1,3 +1,4 @@
+import { Time } from '../../../time/time';
 import type { ViewInstance } from '../../view';
 import type { PhysicsComponent } from '../addPhysics';
 
@@ -8,11 +9,11 @@ export const addForwardMovement = (view: ViewInstance) => {
   }
 
   // kick off in a random direction
-  const randomDirection = {
-    x: Math.random() * view.model.speed * 100,
-    y: Math.random() * view.model.speed * 100,
+  const randomForce = {
+    x: Math.random() * view.model.speed * 100 * Time.deltaTime,
+    y: Math.random() * view.model.speed * 100 * Time.deltaTime,
   };
-  physics?.applyForce(randomDirection * Time.deltaTime);
+  physics?.applyForce(randomForce);
 
   view.events.addEvent('update', e => {
     const deltaTime = e.detail.deltaTime;
